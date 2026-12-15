@@ -1,36 +1,49 @@
-# CMOS Simulation and Functional Verification
+## Simulation Waveforms
 
-## Overview
+### Layout Version 1
 
-The Smart Home Night Light Controller was simulated using Microwind to study the behavior of the CMOS circuit under different digital input conditions.
+![Version 1 Simulation](waveform-version-01.jpg)
 
-## Simulation Signals
+### Layout Version 2
 
-| Signal | Description |
-|---|---|
-| M | Motion detection |
-| L | Ambient darkness |
-| T | Nighttime condition |
-| O | Manual override |
-| D | Dim mode selection |
-| ON | Lighting enable |
-| BRIGHT | Full brightness selection |
-| DIM | Reduced brightness selection |
-| OFF | Lighting disable |
+![Version 2 Simulation](waveform-version-02.jpg)
 
-## Expected Functional Behavior
+### Layout Version 3
 
-- Automatic lighting is enabled when T, M and L are simultaneously HIGH.
-- Manual override enables lighting independently of the automatic lighting condition.
-- BRIGHT is selected when ON = 1 and D = 0.
-- DIM is selected when ON = 1 and D = 1.
-- OFF is the logical complement of ON.
-- BRIGHT and DIM are mutually exclusive under steady-state conditions.
+![Version 3 Simulation](waveform-version-03.jpg)
 
-## Functional Verification Reference
+### Final Optimized Design
 
-The expected output combinations are documented in the [complete truth table](../design/truth-table.md).
+![Final Output Waveform](final-output-waveform.jpg)
 
-## Verification Status
+## Waveform Analysis
 
-Original academic simulation completed. Fresh independent simulation and exhaustive waveform verification remain pending.
+The simulation waveforms illustrate the response of the controller outputs to changing digital input conditions.
+
+The expected output relationships are:
+
+    ON     = O + T · M · L
+    BRIGHT = ON · D'
+    DIM    = ON · D
+    OFF    = ON'
+
+## Timing Considerations
+
+The original project report discusses differences in signal arrival times due to propagation delays through the logic gates and inverter.
+
+These differences can introduce transient switching glitches when multiple inputs change simultaneously.
+
+## Simulation Limitations
+
+- The waveforms represent the original academic simulation conditions.
+- The circuit has not been independently re-simulated.
+- Exhaustive verification of all 32 input combinations remains pending.
+- Transient glitches require further timing analysis.
+- Results represent simulation rather than fabricated silicon measurements.
+
+## Related Files
+
+- [Complete Truth Table](../design/truth-table.md)
+- [Transistor-Level Design](../design/transistor-level-design.md)
+- [Layout Iterations](../layout/iterations/)
+- [Final Optimized Layout](../layout/final/)
