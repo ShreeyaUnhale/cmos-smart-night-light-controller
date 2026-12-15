@@ -80,6 +80,14 @@ Reusing intermediate signals reduces redundant logic implementation.
 
 These gates represent the functional logic. The optimized transistor-level implementation uses transmission gates for brightness selection.
 
+### Gate-Level Logic Diagram
+
+![Gate-Level Logic Diagram](gate-level-logic.jpg)
+
+The original gate-level schematic illustrates the automatic lighting condition, manual override, brightness selection and complementary OFF output.
+
+The ON signal is reused across multiple output logic paths to avoid redundant logic implementation.
+
 ## 7. Operating Conditions
 
 | Operating Condition | ON | BRIGHT | DIM | OFF |
